@@ -1,0 +1,123 @@
+* { box-sizing: border-box; }
+:root { --pine:#19352d; --pine2:#27483d; --cream:#f7f0e4; --gold:#d7b77a; --muted:#c7c5b9; --red:#9e4f4c; }
+html,body { margin:0; min-height:100%; }
+body { min-height:100vh; color:var(--cream); background:radial-gradient(ellipse at 75% 20%,#315246 0%,#1b382f 38%,#10251f 100%); font-family:var(--sans); overflow-x:hidden; }
+body:before { content:""; position:fixed; inset:0; pointer-events:none; opacity:.12; background-image:radial-gradient(#fff 0.6px,transparent .6px); background-size:5px 5px; z-index:0; }
+.ambient-glow { position:fixed; width:500px; height:500px; border-radius:50%; background:#d7b77a; filter:blur(150px); opacity:.09; top:-230px; left:38%; pointer-events:none; }
+.snow { position:fixed; inset:0; pointer-events:none; z-index:5; overflow:hidden; }
+.snowflake { position:absolute; top:-20px; color:#fff; opacity:.8; text-shadow:0 0 8px #fff; animation: snowfall linear infinite; }
+@keyframes snowfall { to { transform:translate3d(var(--drift),110vh,0) rotate(360deg); } }
+.site-shell { position:relative; z-index:1; width:min(1120px,calc(100% - 48px)); min-height:100vh; margin:auto; display:flex; flex-direction:column; }
+.topbar { height:82px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid #ffffff18; }
+.brand { letter-spacing:.13em; text-transform:uppercase; font-size:11px; font-weight:700; color:#e8d9b9; }
+.brand-star { color:var(--gold); font-size:18px; vertical-align:-2px; margin-right:8px; }
+.top-note { font-size:11px; color:#c4cbbf; letter-spacing:.04em; }
+.scene { display:none; flex:1; min-height:650px; align-items:center; justify-content:space-between; gap:50px; padding:60px 4% 70px; animation:scene-in .65s ease both; }
+.scene.active { display:flex; }
+@keyframes scene-in { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+.scene-copy { flex:1; max-width:470px; }
+.eyebrow { color:var(--gold); font-size:10px; letter-spacing:.22em; font-weight:700; margin:0 0 20px; }
+h1,h2 { font-family:var(--serif); font-weight:500; letter-spacing:-.035em; line-height:1.13; font-size:clamp(42px,5.5vw,68px); margin:0 0 22px; }
+h1 em,h2 em { color:#e2c58e; font-weight:500; }
+.description { color:#d1d8cf; font-size:15px; line-height:1.8; max-width:390px; }
+.knock-line { display:flex; align-items:center; gap:10px; color:#e6d4ae; font-size:13px; margin:28px 0 30px; letter-spacing:.04em; }
+.sound-dot { width:7px; height:7px; border-radius:50%; background:#d7b77a; box-shadow:0 0 0 5px #d7b77a20; }
+.primary-btn { border:0; border-radius:999px; padding:15px 23px; background:var(--cream); color:#20372e; font:700 12px var(--sans); cursor:pointer; box-shadow:0 8px 24px #0002; transition:transform .2s,background .2s,box-shadow .2s; }
+.primary-btn span { margin-left:16px; font-size:16px; }
+.primary-btn:hover { transform:translateY(-3px); background:#fff; box-shadow:0 12px 28px #0003; }
+.small-note { color:#d6c7a8; font-family:var(--serif); font-style:italic; margin:25px 0 30px; }
+.door-scene { width:44%; min-width:310px; height:460px; position:relative; display:flex; justify-content:center; align-items:flex-end; }
+.window-glow { position:absolute; width:310px; height:350px; bottom:50px; background:#e8b968; filter:blur(85px); opacity:.13; }
+.door-frame { width:250px; height:390px; padding:12px; border:5px solid #b58c58; border-bottom:0; border-radius:130px 130px 0 0; background:#533c2c; box-shadow:0 0 0 8px #ffffff0b,0 25px 70px #0005; perspective:1000px; }
+.door { position:relative; height:100%; background:linear-gradient(110deg,#794b38,#603a2e); border:2px solid #b78b59; border-bottom:0; border-radius:118px 118px 0 0; transform-origin:left; transition:transform 1.2s cubic-bezier(.2,.75,.2,1); box-shadow:inset 0 0 30px #1b100d66; }
+.door.open { transform:rotateY(-72deg); }
+.door-panel { position:absolute; left:18px; right:18px; border:1px solid #bd9164aa; border-radius:4px; }
+.panel-one { top:115px; height:105px; }.panel-two { top:245px; height:100px; }
+.door-knob { position:absolute; right:19px; top:220px; width:12px; height:12px; border-radius:50%; background:#e3c27e; box-shadow:0 0 8px #f8d68e; z-index:2; }
+.wreath { position:absolute; z-index:3; top:45px; left:50%; transform:translateX(-50%); width:68px; height:68px; border:9px solid #315c42; border-radius:50%; box-shadow:0 0 0 2px #b58a59; display:grid; place-items:center; color:#e5c17e; }
+.door-mat { position:absolute; bottom:20px; width:190px; text-align:center; color:#d4bd96; font-size:9px; letter-spacing:.25em; padding:14px; border-radius:50%; background:#101c18; }
+.decor-star { position:absolute; color:#e6c987; animation:twinkle 2.5s ease-in-out infinite; }.star-a { top:55px; left:15%; font-size:26px; }.star-b { top:135px; right:10%; animation-delay:1s; }
+@keyframes twinkle { 50% { opacity:.35; transform:scale(.8); } }
+.character-stage,.gift-stage { width:45%; min-width:310px; min-height:440px; position:relative; display:flex; align-items:center; justify-content:center; flex-direction:column; }
+.stage-halo,.gift-glow { position:absolute; width:330px; height:330px; border-radius:50%; background:#d7b77a; filter:blur(75px); opacity:.14; }
+.character { position:relative; z-index:1; max-width:100%; max-height:430px; object-fit:contain; filter:drop-shadow(0 22px 25px #0004); animation:float 4s ease-in-out infinite; }
+.santa-img { width:min(350px,90%); }.tree-img { width:min(430px,100%); max-height:470px; }
+@keyframes float { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-10px); } }
+.stage-caption { position:relative; z-index:2; color:#d8c7a5; font-family:var(--serif); font-style:italic; margin-top:8px; }
+.tree-stage { min-height:480px; }
+.gift-stage { justify-content:center; }
+.gift-box { position:relative; width:220px; height:190px; cursor:pointer; z-index:2; margin-top:80px; transition:opacity .4s,transform .4s; }
+.gift-body { position:absolute; bottom:0; width:220px; height:145px; background:linear-gradient(135deg,#a94f4a,#793a3b); border:1px solid #d8a36e; box-shadow:0 20px 35px #0004; display:grid; place-items:center; color:#f5dfbd; font-family:var(--serif); font-style:italic; }
+.gift-lid { position:absolute; z-index:3; top:28px; left:-10px; width:240px; height:42px; background:#bd6b5d; border:1px solid #e0b47c; transition:transform .8s cubic-bezier(.2,.8,.2,1); display:grid; place-items:center; }
+.gift-bow { color:#f0d69f; font-size:28px; margin-top:-10px; }
+.gift-ribbon { position:absolute; z-index:4; width:28px; height:145px; background:#e1c28a; left:96px; bottom:0; opacity:.9; }
+.gift-box.opened .gift-lid { transform:translate(65px,-95px) rotate(22deg); }
+.gift-box.opened { opacity:0; transform:scale(.75); pointer-events:none; }
+.gift-reveal { display:none; position:absolute; inset:0; z-index:5; flex-direction:column; align-items:center; justify-content:center; text-align:center; animation:scene-in .8s ease both; }
+.gift-reveal.visible { display:flex; }
+.gift-reveal img { max-height:290px; max-width:85%; object-fit:contain; filter:drop-shadow(0 15px 20px #0004); animation:float 4s ease-in-out infinite; }
+.gift-reveal p { font-family:var(--serif); font-size:21px; color:#f1d6a4; margin:10px 0 5px; }
+.gift-reveal span { color:#d4d9cf; font-size:12px; }
+.text-btn { background:none; border:0; color:#f2dfbd; border-bottom:1px solid #f2dfbd66; padding:10px 0; margin-top:18px; cursor:pointer; font:500 12px var(--sans); }
+.text-btn span { margin-left:8px; }
+.letter-scene { justify-content:center; text-align:center; }
+.letter-wrap { width:min(680px,100%); display:flex; align-items:center; flex-direction:column; }
+.letter-wrap h2 { font-size:clamp(36px,4.5vw,54px); }
+.envelope { width:230px; height:145px; margin:22px 0 0; border:1px solid #d6b77c; border-radius:5px; background:linear-gradient(145deg,#ead9b9,#c8ad83); color:#4b4438; position:relative; cursor:pointer; box-shadow:0 18px 35px #0003; transition:transform .3s; }
+.envelope:hover { transform:translateY(-5px); }
+.envelope-heart { display:block; font-size:30px; color:#a04d4a; margin-top:12px; }
+.envelope-label { display:block; font-family:var(--serif); font-size:17px; margin-top:4px; }
+.envelope-hint { display:block; font-size:9px; letter-spacing:.12em; text-transform:uppercase; margin-top:9px; opacity:.7; }
+.letter { display:none; width:min(600px,100%); text-align:left; margin-top:22px; background:#f5eddf; color:#4c493f; border-radius:5px; box-shadow:0 20px 55px #0004; animation:scene-in .7s ease both; }
+.letter.open { display:block; }
+.letter-inner { padding:clamp(24px,5vw,46px); font-family:var(--serif); font-size:14px; line-height:1.85; }
+.letter-inner p { margin:0 0 14px; }.signature { margin-top:24px!important; color:#81534b; }
+.final-btn { margin-top:22px; }.final-message { color:#e7d5b3; font-family:var(--serif); font-style:italic; margin-top:20px; }
+.footer { display:flex; justify-content:center; gap:14px; padding:22px 0 28px; color:#aeb9ad; font-size:10px; letter-spacing:.12em; text-transform:uppercase; }
+.footer span:nth-child(2) { color:var(--gold); }
+@media (max-width:760px) {
+ .site-shell { width:min(100% - 32px,560px); }
+ .topbar { height:65px; }.top-note { display:none; }
+ .scene,.scene.active { min-height:auto; padding:48px 3% 55px; flex-direction:column; gap:22px; text-align:center; }
+ .scene-copy { max-width:100%; }.description { margin-left:auto; margin-right:auto; font-size:14px; }
+ .knock-line { justify-content:center; margin:22px 0; }
+ h1,h2 { font-size:clamp(38px,10vw,54px); }
+ .door-scene { width:100%; min-width:0; height:370px; }.door-frame { height:320px; width:210px; }
+ .door-mat { bottom:8px; }.character-stage,.gift-stage { width:100%; min-width:0; min-height:350px; }
+ .character { max-height:340px; }.tree-img { max-height:380px; }
+ .gift-stage { min-height:390px; }.gift-reveal img { max-height:230px; }
+ .letter-scene { padding-top:42px!important; }.letter-inner { font-size:13px; }
+}
+@media (prefers-reduced-motion: reduce) { *,*:before,*:after { animation-duration:.01ms!important; animation-iteration-count:1!important; scroll-behavior:auto!important; transition-duration:.01ms!important; } }
+
+
+/* Ruang tamu — Santa berjalan masuk setelah pintu dibuka */
+.living-room{position:relative;width:48%;min-width:340px;height:455px;overflow:hidden;border:1px solid #d9bd8b55;border-radius:8px;background:linear-gradient(90deg,transparent 49.7%,#d9bd8b18 50%,transparent 50.3%),linear-gradient(180deg,#315044 0%,#274337 68%,#4c3a2e 68%,#392b25 100%);box-shadow:0 24px 65px #0004,inset 0 0 65px #0b1c16aa}
+.living-room:before{content:"";position:absolute;left:0;right:0;bottom:0;height:7px;background:#b38b5d;opacity:.8}
+.living-window{position:absolute;top:35px;left:34px;width:112px;height:125px;border:7px solid #9c7650;border-radius:55px 55px 3px 3px;background:linear-gradient(145deg,#1a3035,#8c8b83);box-shadow:0 0 35px #e8c58a30}
+.living-window:before,.living-window:after{content:"";position:absolute;background:#9c7650}
+.living-window:before{width:5px;top:0;bottom:0;left:50%}.living-window:after{height:5px;left:0;right:0;top:52%}
+.living-window span,.living-window i{position:absolute;color:#f6e4b9;font-style:normal;font-size:13px}.living-window span{top:15px;left:20px}.living-window i{top:57px;right:17px}
+.room-garland{position:absolute;top:18px;left:175px;right:24px;color:#d9bd8b;font-size:15px;letter-spacing:5px;opacity:.8}
+.fireplace{position:absolute;right:27px;top:88px;width:115px;height:155px;background:#76513d;border:5px solid #a77c54;box-shadow:inset 0 0 0 5px #4b332a}
+.mantel{position:absolute;top:-12px;left:-13px;width:132px;height:12px;background:#c19a68;border-radius:3px}
+.fire{position:absolute;bottom:0;left:17px;right:17px;height:70px;background:#1d211d;overflow:hidden}
+.fire:before{content:"";position:absolute;inset:18px 12px 0;background:radial-gradient(ellipse,#ffcf76 0%,#e66c38 38%,transparent 72%);filter:blur(7px);animation:fire-glow 1.4s ease-in-out infinite alternate}
+.fire i,.fire b,.fire em{position:absolute;bottom:-7px;width:23px;height:52px;border-radius:80% 10% 60% 40%;background:#f4a34f;transform:rotate(18deg);filter:blur(2px)}
+.fire i{left:15px}.fire b{left:39px;height:65px;background:#ffe19a;animation:fire-glow .9s infinite alternate}.fire em{right:13px;height:45px}
+@keyframes fire-glow{to{opacity:.55;transform:scale(.88)}}
+.sofa{position:absolute;z-index:2;left:24px;bottom:37px;width:220px;height:105px}
+.sofa-back{position:absolute;left:13px;right:13px;top:0;height:75px;border-radius:18px 18px 8px 8px;background:#8a5148;border:3px solid #b87861}
+.sofa-seat{position:absolute;left:4px;right:4px;bottom:0;height:43px;border-radius:12px;background:#a45f50;border:3px solid #c18568}
+.sofa-arm{position:absolute;bottom:0;width:26px;height:70px;background:#8a5148;border:3px solid #b87861;border-radius:12px}
+.sofa-arm.left{left:0}.sofa-arm.right{right:0}.cushion{position:absolute;z-index:3;left:65px;top:19px;width:47px;height:43px;border-radius:8px;background:#d2b17a;transform:rotate(-8deg)}
+.room-rug{position:absolute;left:75px;bottom:8px;width:255px;height:53px;border-radius:50%;background:#9a7650;opacity:.55}
+.room-lamp{position:absolute;left:275px;bottom:123px;width:35px;height:145px;z-index:1}
+.room-lamp span{position:absolute;top:0;left:-7px;width:49px;height:42px;background:#d8bd8d;clip-path:polygon(18% 0,82% 0,100% 100%,0 100%);filter:drop-shadow(0 0 12px #e5c68b)}
+.room-lamp i{position:absolute;left:15px;top:40px;bottom:0;width:5px;background:#bd9a69}
+.entering-santa{position:absolute;z-index:4;right:17px;bottom:24px;width:190px;display:flex;flex-direction:column;align-items:center;animation:santa-walk-in 1.55s cubic-bezier(.18,.75,.25,1) both}
+.entering-santa .santa-img{width:185px;max-height:300px;animation:santa-arrive-float 3.8s ease-in-out 1.6s infinite}
+.entering-santa .stage-caption{font-size:12px;text-align:center;white-space:nowrap}
+@keyframes santa-walk-in{0%{opacity:0;transform:translate(-180px,12px) scale(.92)}65%{opacity:1;transform:translate(12px,0) scale(1.02)}82%{transform:translate(-5px,0) scale(.99)}100%{opacity:1;transform:translate(0,0) scale(1)}}
+@keyframes santa-arrive-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@media(max-width:760px){.living-room{width:100%;min-width:0;height:370px}.living-window{left:18px;top:25px;transform:scale(.82);transform-origin:top left}.room-garland{left:130px;right:8px;font-size:10px;letter-spacing:2px}.fireplace{right:14px;top:85px;transform:scale(.82);transform-origin:top right}.sofa{left:12px;bottom:28px;transform:scale(.82);transform-origin:bottom left}.room-lamp{left:58%;bottom:105px;transform:scale(.8)}.entering-santa{right:8px;bottom:16px;width:155px}.entering-santa .santa-img{width:155px;max-height:260px}.entering-santa .stage-caption{font-size:10px}}
