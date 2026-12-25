@@ -10,6 +10,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="room.css" />
+  <link rel="stylesheet" href="eksplorasi.css" />
+  <link rel="stylesheet" href="luar.css" />
+  <link rel="stylesheet" href="rumah.css" />
 </head>
 <body class="indoors">
   <div class="snow" aria-hidden="true"></div>
@@ -55,6 +58,21 @@
 <div class="choices" id="choices" role="group" aria-labelledby="q" hidden><p id="q"></p><div id="opts"></div></div>
 </section>
 
+    <section class="scene yard" id="scene-yard" aria-label="Halaman rumah">
+      <div class="yard-view">
+        <div class="yard-stage">
+          <img src="images/area-luar.png" alt="Kabin kayu bersalju di tepi danau pada malam bulan purnama">
+          <button type="button" data-spot="tree" style="--x:1.2;--y:16;--w:19;--h:58" aria-label="Lihat pohon Natal"></button>
+          <button type="button" data-spot="door" style="--x:28.6;--y:39.5;--w:8.6;--h:23" aria-label="Masuk ke rumah"></button>
+          <button type="button" data-spot="bench" style="--x:45.3;--y:56.5;--w:10.3;--h:11.5" aria-label="Lihat bangku"></button>
+          <button type="button" data-spot="snowman" style="--x:18;--y:65.5;--w:9.6;--h:19" aria-label="Sapa manusia salju"></button>
+          <button type="button" data-spot="mail" style="--x:59.6;--y:58.5;--w:6.3;--h:19" aria-label="Periksa kotak surat"></button>
+        </div>
+      </div>
+      <div class="yard-snow" aria-hidden="true"></div>
+      <div class="dialog" id="yard-say" hidden><b class="name">Santa Kikim</b><p aria-live="polite"></p></div>
+    </section>
+
     <section class="scene letter-scene" id="scene-letter">
       <div class="letter-wrap">
         <p class="eyebrow">SEPOTONG HARAPAN</p>
@@ -81,10 +99,18 @@
   <audio id="bg-music" src="assets/audio/christmas-background.mp3" loop preload="auto"></audio>
   <button id="music-toggle" type="button" aria-label="Nyalakan musik">🔇</button>
 
+  <script src="skip.js"></script>
   <script src="script.js"></script>
   <script src="pintu.js"></script>
   <script src="pixel.js"></script>
   <script src="quiz.js"></script>
   <script src="audio.js"></script>
+  <script src="eksplorasi.js"></script>
+  <script src="luar.js"></script>
+  <script src="foto-dinding.js"></script>
+  <script src="rumah.js"></script>
+  <script src="percakapan.js"></script>
+  <script src="sofa.js"></script>
+  <script src="tata-letak.js"></script>
 </body>
 </html>

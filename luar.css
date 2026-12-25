@@ -1,0 +1,28 @@
+/* Halaman rumah */
+.scene.yard{display:none;animation:none;min-height:0}
+.scene.yard.active{display:block;position:fixed;inset:0;z-index:2;margin:0;padding:0;max-width:none;background:#141943}
+/* ruang tamu tetap punya ukuran (untuk canvas pixel) selagi kita di luar */
+.scene.room.away{display:block;visibility:hidden;position:fixed;inset:0;width:100%;height:100vh;height:100dvh;max-width:none;margin:0;padding:0;overflow:clip;animation:none;--f:30%}
+.yard-view{position:absolute;inset:0;display:flex;overflow:auto;overscroll-behavior:contain;scrollbar-width:none}
+.yard-stage{position:relative;flex:none;margin:auto;width:max(100vw,calc(100dvh * 1671 / 941));aspect-ratio:1671/941;transition:transform .9s ease-in-out,filter .9s;transform-origin:32.9% 51%}
+.yard-stage>img{display:block;width:100%;height:100%}
+.yard-stage button{position:absolute;left:calc(var(--x) * 1%);top:calc(var(--y) * 1%);width:calc(var(--w) * 1%);height:calc(var(--h) * 1%);border:0;padding:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.yard-stage button:focus-visible{outline:3px dashed #ffd66b}
+.yard-stage button:hover{background:radial-gradient(closest-side,#ffe39a33,#0000)}
+.yard-stage.entering{transform:scale(2.2);filter:brightness(1.25)}
+.yard-stage.entering [data-spot=door]{background:radial-gradient(closest-side,#ffd27acc,#0000)}
+.yard-bit{position:absolute;pointer-events:none;font-size:clamp(16px,2.4vw,30px);color:#ffe39a;text-shadow:0 2px 0 #2a1418;animation:bit 1.2s ease-out forwards}
+@keyframes bit{from{opacity:0}30%{opacity:1}to{opacity:0;translate:0 -60px}}
+.yard-snow{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.yard-snow i{position:absolute;top:-8px;width:4px;height:4px;background:#fff;opacity:.75;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(24px,calc(100dvh + 16px))}}
+.yard .dialog{position:absolute;z-index:2;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));translate:-50% 0;width:min(92%,460px);cursor:pointer}
+.yard .dialog p{margin:0;padding:18px 18px 14px;background:#f3dcc0;font-size:18px;line-height:1.35;box-shadow:0 -4px #5b3820,0 4px #5b3820,-4px 0 #5b3820,4px 0 #5b3820,inset 0 0 0 3px #d9b45b}
+.yard .dialog.pop{animation:yardpop .25s steps(4)}@keyframes yardpop{from{opacity:0}}
+.room.leaving .cam{transform:scale(2.3)}
+.room .doorway{-webkit-tap-highlight-color:transparent}
+.room.free .doorway{cursor:pointer}
+.room.free .doorway:hover,.room.free .doorway:focus-visible{filter:brightness(1.2);outline:0;box-shadow:0 0 24px 6px #ffd98a99}
+/* di mode bebas pohon digeser supaya pintunya bisa diklik */
+.room.free[data-step=tree] .tree{right:calc(6% + min(19vw,230px) + 18px)}
+@media(max-width:700px){.room.free[data-step=tree] .tree{right:32%;width:43vw;bottom:25%}.room.free[data-step=tree] .santa{left:23%}}

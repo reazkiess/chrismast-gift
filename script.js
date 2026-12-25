@@ -118,7 +118,7 @@ function greet() {
 
 const santaActions = {
   greet() {
-    talk("Santa spesialmu akhirnya sampeee. WKWKWK. eitsss, aku ga dateng dengan tangan kosong! aku juga bawain sesuatu yang spesial buat kamu.", () => {
+    talk("Your Favorite Person akhirnya sampeee yaaa WKWKWK. eitsss, tapi aku ga dateng dengan tangan kosong! aku bawain sesuatu yang spesial buat kamu.", () => {
       room.classList.add("offering");
       ready(santa, "offer", "Terima bawaan Santa");
     });
@@ -129,14 +129,14 @@ const santaActions = {
     room.dataset.step = "tree";
     later(2000, () => room.classList.add("idle", "planted"));
     [1, 2, 3].forEach(n => later(2000 + n * 600, () => room.classList.add("lit" + n)));
-    later(4200, () => talk("Ini pohon Natalnya, tapi coba liat liat lagi deehh... kayaknya ada yang familiar di sana.", () => ready(santa, "tree", "Lanjut bicara dengan Santa")));
+    later(4200, () => talk("Ini pohon Natalnya, Tapi liat deehh itu isinya apa heheheh.", () => ready(santa, "tree", "Lanjut bicara dengan Santa")));
   },
   tree() {
     room.classList.add("gifted");
     talk("Yang ini khusus buat kamu, Sayang.", () => ready(present, "gift", "Buka kotak hadiah"));
   },
   hug() {
-    talk("Semoga kamu suka ya sama hadiahnya meskipun ga seberapa siii WKWKK");
+    talk("I love you, Sayang. Semoga kamu suka yaaa ♡", () => later(3500, enterFree));
     for (let i = 0; i < 22; i++) later(i * 100, () => {
       const heart = document.createElement("span");
       heart.className = "heart";
@@ -149,13 +149,15 @@ const santaActions = {
   }
 };
 function touchSanta() {
+  if (stage === "free") return chatter();
   if (!santa.classList.contains("ready") || !santaActions[stage]) return;
   const action = santaActions[stage];
   used(santa);
   action();
 }
 function readyHug() {
-  if (stage === "note-open") ready(santa, "hug", "Peluk Santa");
+  // peluk baru aktif setelah semua bagian surat tampil
+  if (stage === "note-open" && !document.querySelector(".letter-inner .later")) ready(santa, "hug", "Peluk Santa");
 }
 
 envelope.addEventListener("click", () => {

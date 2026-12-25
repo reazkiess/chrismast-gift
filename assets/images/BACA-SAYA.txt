@@ -1,0 +1,1 @@
+Taruh foto di folder ini (foto-kita-1.jpg, dst). Daftarnya diatur di foto-dinding.js.

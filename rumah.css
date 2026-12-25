@@ -1,0 +1,51 @@
+/* Sofa dan foto dinding: hanya ada di mode free-roam (Wadaa = sudut pandang pemain, tanpa sprite) */
+.room:not(.free) .sofa-hit,.room:not(.free) .wall-photos{display:none}
+.yard-stage button.yard-santa{left:41.5%;top:auto;bottom:18%;width:auto;height:26%;aspect-ratio:2/3;translate:-50% 0;transition:left 1.4s linear,bottom 1.4s linear}
+.yard-stage button.yard-santa:hover{background:none;filter:brightness(1.12)}
+.yard-santa img{display:block;width:100%;height:100%;object-fit:contain;transform-origin:bottom;filter:drop-shadow(0 4px 0 #0005);animation:look 6s ease-in-out infinite}
+@keyframes look{15%,35%{transform:rotate(-3deg)}55%,75%{transform:rotate(3deg)}85%{transform:translateY(-4%)}}
+.yard-santa span{position:absolute;right:-8%;top:34%;font-size:clamp(16px,2.6vw,34px);opacity:0;transform-origin:bottom;animation:hai 7s ease-in-out infinite}
+@keyframes hai{68%{opacity:0}72%,88%{opacity:1}76%,84%{rotate:-20deg}80%{rotate:20deg}92%{opacity:0}}
+.room.free[data-step=tree] .santa{left:37%}
+.room.free.sitting[data-step=tree] .santa{left:var(--sx);bottom:var(--sb);height:var(--sh);transform:translateX(-50%);z-index:3}
+.room.free.seated[data-step=tree] .santa{clip-path:inset(-20% -20% 23% -20%)}
+.room.seated .santa .bob{animation:none}
+.sofa-hit{left:0;bottom:11%;width:min(32vw,385px);height:20%;z-index:2;border:0;padding:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sofa-hit:hover,.sofa-hit:focus-visible{outline:3px dashed #ffd66b88}
+.wall-photos{left:34%;width:40%;top:10%;height:15%;display:flex;justify-content:center;align-items:center;gap:14px;z-index:1}
+.wall-photos button{flex:0 1 auto;min-width:0;height:100%;padding:0;border:0;background:none;display:flex;align-items:center;cursor:pointer}
+.wall-photos img{display:block;max-width:100%;max-height:calc(100% - 12px);border:4px solid #a8713f;outline:2px solid #2a1418;box-shadow:0 0 0 1px #2a1418,4px 6px 0 #0006;transition:transform .25s}
+.wall-photos img{height:100%}
+.wall-photos button:hover img,.wall-photos button:focus-visible img{transform:scale(1.08)}
+.room.free .say{pointer-events:none}
+.photo:after{content:"Ketuk untuk menutup";position:absolute;bottom:calc(10px + env(safe-area-inset-bottom));color:#ffe2a0;font-size:14px}
+.photo img{max-height:78dvh}
+@media(max-width:700px){
+.room.free[data-step=tree] .santa{left:70%;height:25vh}
+.sofa-hit{left:2%;width:52vw}
+.room .couch{left:2%}
+.wall-photos{left:4%;width:92%;top:11%;height:13%;gap:10px}
+}
+.room.free .present{z-index:2}
+/* Santa berjalan ke pintu saat keluar */
+.room.free.to-door[data-step=tree] .santa{left:var(--dx);bottom:var(--f);height:36vh}
+/* Mode percakapan sofa */
+.sofa-shade{position:absolute;inset:0;z-index:4;opacity:0;pointer-events:none;transition:opacity 1.6s;background:radial-gradient(circle at var(--fx,25%) var(--fy,60%),#0000 18vmax,#080614a8 48vmax)}
+.room.chatting .sofa-shade{opacity:1;pointer-events:auto}
+.room.chatting .say{pointer-events:auto}
+.room.chatting .sofa-hit{outline:0}
+.say .name{text-transform:uppercase;white-space:nowrap}
+#opts button.picked{background:#ffd25a;translate:0 3px}
+#opts.locked button:not(.picked){opacity:.45}
+/* posisi dihitung tata-letak.js dari letak Santa */
+.room.chatting .choices{left:var(--cx,12px);top:var(--cy,55%);right:auto;bottom:auto;width:var(--cw,min(440px,94%));max-height:var(--ch,45%);overflow-y:auto;transform:none;animation:none}
+.room.chatting #opts{grid-template-columns:1fr}
+.room.chatting .choices.below #opts{gap:5px}
+.room.chatting .choices.below #opts button{font-size:14px;line-height:1.15;padding:5px 8px}
+.room .cam{transition:transform 1.8s ease-in-out,translate .5s ease-in-out}
+.room.chatting .say{margin-top:14px}
+/* Tombol skip tersembunyi (pengembangan), di kiri tombol audio */
+#skip-story{position:fixed;z-index:24;top:24px;right:74px;width:32px;height:32px;padding:0;border:2px solid #d9b45b;background:#5b3820;color:#fff6e4;font-size:14px;line-height:1;cursor:pointer;opacity:.28;-webkit-tap-highlight-color:transparent}
+#skip-story:after{content:"";position:absolute;inset:-7px -5px}
+#skip-story:hover,#skip-story:focus-visible{opacity:.95}
+.room.skipping .cam,.room.skipping .cam *{transition:none!important}

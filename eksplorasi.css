@@ -1,0 +1,18 @@
+/* Mode eksplorasi bebas */
+.room.free .santa{pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.room.free .tree{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.room.free .tree:hover img,.room.free .tree:focus-visible img{filter:drop-shadow(0 0 30px #ffd66b) brightness(1.08)}
+.room.free .tree:focus-visible{outline:2px dashed #ffd66b}
+.room.free .present{pointer-events:none}
+.closeup,.photo{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;transition:opacity .45s;opacity:0}
+.closeup{z-index:25;background:#07140fee}
+.photo{z-index:26;background:#050b08e6;cursor:zoom-out}
+.closeup.show,.photo.show{opacity:1}
+.tc-tree{position:relative;width:min(94vw,calc(86dvh * 590 / 953));aspect-ratio:590/953;transform-origin:0 0}
+.tc-tree>img{display:block;width:100%;height:100%}
+.tc-tree button{position:absolute;inset:0;border:0;padding:0;background:transparent;cursor:zoom-in;-webkit-tap-highlight-color:transparent}
+.tc-tree button:hover,.tc-tree button:focus-visible{background:#ffe39a3d;outline:0}
+.photo canvas,.photo img{max-width:90vw;max-height:80dvh;filter:drop-shadow(0 18px 30px #000a);transform:scale(.85);transition:transform .45s}
+.photo.show canvas,.photo.show img{transform:none}
+.tc-hint{position:absolute;bottom:calc(8px + env(safe-area-inset-bottom));width:100%;margin:0;text-align:center;font-size:14px;color:#ffe2a0;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.closeup,.photo,.photo canvas,.photo img{transition:none}}

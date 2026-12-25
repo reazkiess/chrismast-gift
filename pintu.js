@@ -56,6 +56,7 @@
   addEventListener("click", unlock);
 
   function open() {
+    if (stage === "free") return goOutside(); // setelah cerita: pintu jadi akses keluar
     if (!waiting()) return; // cegah klik ganda
     room.dataset.phase = "door-opening";
     clearTimeout(timer);

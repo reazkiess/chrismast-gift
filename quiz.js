@@ -1,18 +1,18 @@
 // quiz-intro → (Santa mendekat) → question-1..3 → quiz-complete → gift-focus → gift-reveal → note-available → note-open
 // Ubah pertanyaan, jawaban benar (indeks 0 = A), dan reaksi Santa di sini.
 const QUIZ = [
-  { ask: "Pertama-tama, aku mau tanya sesuatu nih!", q: "Siapa pasangan kamu?",
-    options: ["Kikim", "Steve", "Conrad", "Pa Alun"], answer: 0,
-    right: "HOHOHO! yaa jelas pasangan kamu itu akuuuu",
+  { ask: "Aku Mau nanya deh sama kamu!", q: "Siapa yang paling sayang sama kamu?",
+    options: ["KIKIM DONGGG", "Steve", "Conrad", "Mike"], answer: 0,
+    right: "HOHOHO! yaa jelas yang sayang banget sama kamu itu akuuuu",
     wrong: "Yahhh, masa gitu aja salah. coba pilih lagi deh, depan mata kamu loohh" },
-  { ask: "Kalo begitu, aku mau nanya lagi...", q: "Menurut kamu, apa yang paling aku suka dari kamu?",
-    options: ["Senyuman kamu", "Cara kamu bercerita", "Semua hal kecil tentang kamu", "Benar Semua"], answer: 3,
+  { ask: "Kalo begitu, aku mau nanya lagi...", q: "Apa hal terfavorit aku dari kamu?",
+    options: ["Senyuman aku", "Pribadi aku", "Tahi lalat di pipi aku", "Benar Semuaaaa"], answer: 3,
     right: "HOHOHO! AKU SUKA SEMUANYA HOHOHO",
     wrong: "Yakin nih? masa salah satunya doang huummm" },
-  { ask: "Pertanyaan terakhir! Ini penting bangeett!", q: "Kalo suatu hari kita punya waktu seharian bersama, kamu paling ingin melakukan apa?",
-    options: ["Jalan-jalan berdua", "Makan makanan kesukaan bersama", "Menghabiskan waktu sambil bercerita", "Apa aja yang penting sama Kikim"], answer: 3,
-    right: "HEHEHE! Jawaban yang sangat aku sukai! Ternyata kita punya pemikiran yang sama!",
-    wrong: "Hmm, menarik juga pilihan kamu. Tapi coba pikirkan lagi, yaa!" }
+  { ask: "Pertanyaan terakhir! Ini penting bangeett!", q: "Apa yang kamu sukai dari aku?",
+    options: ["Ganteng", "Pangeran", "Baik hati dan dermawan", "Semuanya tentang kamu aku suka"], answer: 3,
+    right: "HEHEHE! aduh aku jadi malu",
+    wrong: "Cuma itu doang? yakin?" }
 ];
 const choices = document.getElementById("choices");
 const cam = document.querySelector(".cam");
@@ -142,4 +142,5 @@ letterBody.addEventListener("click", () => {
   if (!next) return;
   next.classList.remove("later");
   next.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  readyHug();
 });
